@@ -46,7 +46,7 @@ Frozen embeddings are evaluated by a suite of probes (LinearSVC, RBF-SVM, kNN, L
 
 ## Dataset
 
-**IBDMDB** — 111 patients (CD: 53, UC: 31, nonIBD: 27), 1,611 samples, 302 bacterial species after filtering.
+**IBDMDB:** 111 patients (CD: 53, UC: 31, nonIBD: 27), 1,611 samples, 302 bacterial species after filtering.
 
 > Disease-activity indices (calprotectin, HBI, SCCAI) are deliberately **excluded** to avoid label leakage.
 
@@ -57,3 +57,29 @@ Frozen embeddings are evaluated by a suite of probes (LinearSVC, RBF-SVM, kNN, L
 - Outperforms self-supervised sequence baselines (SimCLR: 57.1%, TS2Vec: 51.8%) that overfit at small N.
 - Reaches AUROC comparable to fecal calprotectin (83–90%) without using any inflammation biomarkers.
 - LinearSVC probe selected as best in **80% of folds**, suggesting near-linear separability of learned embeddings.
+
+---
+
+## Reproducibility & Setup
+
+```bash
+git clone https://github.com/tahaaa22/TrajStats.git
+cd TrajStats
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Run preprocessing or open the experiment notebooks inside `notebooks/`:
+- `scripts/prepare_cl_data.py` prepares longitudinal IBDMDB taxonomic and metadata matrices.
+- `notebooks/TrajectStat-IBD.ipynb` and `notebooks/TrajStats-IBD__exp3-fixed-probe-selection.ipynb` run the contrastive training and 10 x 5-fold cross-validation probes.
+
+## Publication
+
+This work was accepted at **IEEE EMBS International Conference on Biomedical and Health Informatics (BHI 2026)**:
+
+> Wesal, A. M. T., Mohamed, S., Doma, A., Elboghdady, G., Ellakany, Y., Elshamy, Y., Salah, P., & Basha, T. (2026). *Trajectory-Statistics Guided Supervised Contrastive Learning for Longitudinal IBD Detection.* IEEE EMBS BHI 2026 (Accepted).
+
+## License
+
+Released under the [MIT License](LICENSE).
